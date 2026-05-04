@@ -1,0 +1,92 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WetaherApp.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="12" Spacing="12">
+
+            <!-- Top Controls -->
+            <HorizontalStackLayout Spacing="10">
+                <Entry x:Name="City" Placeholder="Enter city" HorizontalOptions="FillAndExpand"/>
+                <Button Text="Refresh"
+                        Clicked="RefreshWeatherButton_Clicked"/>
+            </HorizontalStackLayout>
+
+            <!-- Location Card -->
+            <Border Padding="10">
+                <VerticalStackLayout>
+                    <Label Text="Location" FontAttributes="Bold" FontSize="18"/>
+                    <Label x:Name="LocationName"/>
+                    <Label x:Name="LocalTime"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Current Weather Card -->
+            <Border Padding="10">
+                <VerticalStackLayout Spacing="6">
+
+                    <Label Text="Current Weather" FontAttributes="Bold" FontSize="18"/>
+
+                    <HorizontalStackLayout Spacing="10">
+                        <Image x:Name="WeatherIcon" WidthRequest="64" HeightRequest="64"/>
+                        <VerticalStackLayout>
+                            <Label x:Name="ConditionText" FontSize="16"/>
+                            <Label x:Name="Temperature" FontSize="22" FontAttributes="Bold"/>
+                            <Label x:Name="FeelsLike"/>
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Wind & Pressure -->
+            <Border Padding="10">
+                <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto">
+                    <Label Text="Wind" FontAttributes="Bold" Grid.ColumnSpan="2"/>
+
+                    <Label Text="Speed:" Grid.Row="1"/>
+                    <Label x:Name="WindSpeed" Grid.Row="1" Grid.Column="1"/>
+
+                    <Label Text="Direction:" Grid.Row="2"/>
+                    <Label x:Name="WindDirection" Grid.Row="2" Grid.Column="1"/>
+                </Grid>
+            </Border>
+
+            <!-- Atmosphere -->
+            <Border Padding="10">
+                <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto,Auto">
+                    <Label Text="Atmosphere" FontAttributes="Bold" Grid.ColumnSpan="2"/>
+
+                    <Label Text="Humidity:" Grid.Row="1"/>
+                    <Label x:Name="Humidity" Grid.Row="1" Grid.Column="1"/>
+
+                    <Label Text="Pressure:" Grid.Row="2"/>
+                    <Label x:Name="Pressure" Grid.Row="2" Grid.Column="1"/>
+
+                    <Label Text="Visibility:" Grid.Row="3"/>
+                    <Label x:Name="Visibility" Grid.Row="3" Grid.Column="1"/>
+                </Grid>
+            </Border>
+
+            <!-- Extra Details -->
+            <Border Padding="10">
+                <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto">
+                    <Label Text="Additional Info" FontAttributes="Bold" Grid.ColumnSpan="2"/>
+
+                    <Label Text="UV Index:" Grid.Row="1"/>
+                    <Label x:Name="UVIndex" Grid.Row="1" Grid.Column="1"/>
+
+                    <Label Text="Cloud Cover:" Grid.Row="2"/>
+                    <Label x:Name="Cloud" Grid.Row="2" Grid.Column="1"/>
+
+                    <Label Text="Dew Point:" Grid.Row="3"/>
+                    <Label x:Name="DewPoint" Grid.Row="3" Grid.Column="1"/>
+
+                    <Label Text="Gust:" Grid.Row="4"/>
+                    <Label x:Name="Gust" Grid.Row="4" Grid.Column="1"/>
+                </Grid>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
