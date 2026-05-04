@@ -8,8 +8,6 @@ namespace WetaherApp
 {
     public partial class MainPage : ContentPage
     {
-        int count = 0;
-
         public MainPage()
         {
             InitializeComponent();
@@ -18,28 +16,7 @@ namespace WetaherApp
         {
             WeatherService.Location = City.Text;
             await WeatherService.Refresh();
-            var weather = WeatherService.weather;
-
-            LocationName.Text = $"{weather.Location.Name}, {weather.Location.Region}";
-            LocalTime.Text = weather.Location.Localtime;
-
-            ConditionText.Text = weather.Current.Condition.Text;
-            Temperature.Text = $"{weather.Current.TempC} °C";
-            FeelsLike.Text = $"Feels like {weather.Current.FeelsLikeC} °C";
-
-            WindSpeed.Text = $"{weather.Current.WindKph} kph";
-            WindDirection.Text = weather.Current.WindDir;
-
-            Humidity.Text = $"{weather.Current.Humidity}%";
-            Pressure.Text = $"{weather.Current.PressureMb} mb";
-            Visibility.Text = $"{weather.Current.VisibilityKm} km";
-
-            UVIndex.Text = weather.Current.UV.ToString();
-            Cloud.Text = $"{weather.Current.Cloud}%";
-            DewPoint.Text = $"{weather.Current.DewPointC} °C";
-            Gust.Text = $"{weather.Current.GustKph} kph";
-
-            WeatherIcon.Source = "https:" + weather.Current.Condition.Icon;
+            BindingContext = WeatherService.weather;
         }
     }
 
